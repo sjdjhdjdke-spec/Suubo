@@ -1,22 +1,18 @@
-plugins {
-    id 'com.android.application'
-}
-
-android {
-    namespace 'com.carrom.ai.overlay'
-    compileSdk 35
-
-    defaultConfig {
-        applicationId 'com.carrom.ai.overlay'
-        minSdk 23
-        targetSdk 32
-        versionCode 1
-        versionName '1.0'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
     }
 }
 
-dependencies {
-    implementation platform('com.google.firebase:firebase-bom:33.7.0')
-    implementation 'com.google.firebase:firebase-auth'
-    implementation 'com.google.firebase:firebase-functions'
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
 }
+
+rootProject.name = 'CarromAIOverlay'
+include ':app'
