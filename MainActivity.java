@@ -22,10 +22,10 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         if (FirebaseApp.getApps(this).isEmpty()) {
             FirebaseOptions options = new FirebaseOptions.Builder()
-                .setApiKey("PASTE_FIREBASE_WEB_API_KEY")
+                .setApiKey("AIzaSyDB0kI2qW1-U75Btc-hyrXpBfrmx1mnXoc")
                 .setApplicationId("PASTE_FIREBASE_ANDROID_APP_ID")
-                .setProjectId("shinigami-54963")
-                .setDatabaseUrl("https://shinigami-54963-default-rtdb.firebaseio.com")
+                .setProjectId("koscheat-keygen")
+                .setDatabaseUrl("https://koscheat-keygen-default-rtdb.firebaseio.com")
                 .build();
             FirebaseApp.initializeApp(this, options);
         }
