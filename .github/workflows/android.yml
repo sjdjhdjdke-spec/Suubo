@@ -56,12 +56,18 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build APK
+      - name: Build main and native admin APKs
         run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Carrom-AI-APK
+          name: Carrom-AI-Main-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload native admin APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CARROM-AI-ADMIN-APK
+          path: adminApp/build/outputs/apk/debug/adminApp-debug.apk
           
