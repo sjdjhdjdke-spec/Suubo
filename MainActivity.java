@@ -24,7 +24,7 @@ public class MainActivity extends Activity {
         if (FirebaseApp.getApps(this).isEmpty()) {
             FirebaseOptions options = new FirebaseOptions.Builder()
                 .setApiKey("AIzaSyDB0kI2qW1-U75Btc-hyrXpBfrmx1mnXoc")
-                .setApplicationId("PASTE_FIREBASE_ANDROID_APP_ID")
+                .setApplicationId("1:491450763858:web:f4dd8d6e8bfa8d640a6d8b")
                 .setProjectId("koscheat-keygen")
                 .setDatabaseUrl("https://koscheat-keygen-default-rtdb.firebaseio.com")
                 .build();
