@@ -1,1 +1,10 @@
-{"rules":{".read":false,".write":false}}
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "yah": {
+      ".read": "auth != null && auth.token.email === 'jiten6490@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'jiten6490@gmail.com'"
+    }
+  }
+}
