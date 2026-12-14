@@ -20,7 +20,7 @@ exports.verifyLicense = onCall({region}, async (req) => {
   if (!key) throw new HttpsError("invalid-argument", "License key required.");
   if (!req.auth) throw new HttpsError("unauthenticated", "Sign-in required.");
   const uid = req.auth.uid;
-  const ref = db.ref("yah/licenses/" + key);
+  const ref = db.ref("yah/keys/" + key);
   let reason = "not-found";
   const result = await ref.transaction((current) => {
     if (!current) { reason = "not-found"; return; }
@@ -56,6 +56,7 @@ exports.createLicense = onCall({region}, async (req) => {
     deviceLimit: 1, deviceUids: [], deviceCount: 0
   };
   const updates = {};
+  updates["keys/" + key] = record;
   updates["licenses/" + key] = record;
   updates["generatedKeys/" + key] = record;
   await db.ref("yah").update(updates);
@@ -64,7 +65,7 @@ exports.createLicense = onCall({region}, async (req) => {
 
 exports.listLicenses = onCall({region}, async (req) => {
   requireAdmin(req);
-  const snap = await db.ref("yah/licenses").orderByChild("createdAt").limitToLast(200).once("value");
+  const snap = await db.ref("yah/keys").orderByChild("createdAt").limitToLast(200).once("value");
   const licenses = [];
   snap.forEach(child => licenses.push(child.val()));
   licenses.sort((a,b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
@@ -78,10 +79,11 @@ exports.setLicenseStatus = onCall({region}, async (req) => {
   if (!key || !["ACTIVE", "DISABLED"].includes(status)) {
     throw new HttpsError("invalid-argument", "Invalid key or status.");
   }
-  const ref = db.ref("yah/licenses/" + key);
+  const ref = db.ref("yah/keys/" + key);
   const snap = await ref.once("value");
   if (!snap.exists()) throw new HttpsError("not-found", "License not found.");
   const updates = {};
+  updates["keys/" + key + "/status"] = status;
   updates["licenses/" + key + "/status"] = status;
   updates["generatedKeys/" + key + "/status"] = status;
   await db.ref("yah").update(updates);
