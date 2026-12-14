@@ -1,10 +1,10 @@
-// Replace with the Web App config from Firebase Console > Project settings > Your apps.
+// Public Firebase Web App configuration. Never put service-account keys here.
 export const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_WEB_API_KEY",
-  authDomain: "shinigami-54963.firebaseapp.com",
-  databaseURL: "https://shinigami-54963-default-rtdb.firebaseio.com",
-  projectId: "shinigami-54963",
-  storageBucket: "shinigami-54963.appspot.com",
-  messagingSenderId: "897660524487",
-  appId: "PASTE_FIREBASE_WEB_APP_ID"
+  apiKey: "AIzaSyDB0kI2qW1-U75Btc-hyrXpBfrmx1mnXoc",
+  authDomain: "koscheat-keygen.firebaseapp.com",
+  databaseURL: "https://koscheat-keygen-default-rtdb.firebaseio.com",
+  projectId: "koscheat-keygen",
+  storageBucket: "koscheat-keygen.firebasestorage.app",
+  messagingSenderId: "491450763858",
+  appId: "1:491450763858:web:f4dd8d6e8bfa8d640a6d8b"
 };
