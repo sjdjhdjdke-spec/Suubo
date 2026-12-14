@@ -11,7 +11,8 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.functions.FirebaseFunctions;
 import java.util.*;
 
-public class AdminActivity extends Activity {\n    interface ResultCallback { void accept(Map result); }
+public class AdminActivity extends Activity {
+    interface ResultCallback { void accept(Map result); }
     private final String API_KEY="AIzaSyDB0kI2qW1-U75Btc-hyrXpBfrmx1mnXoc";
     private final String APP_ID="1:491450763858:web:f4dd8d6e8bfa8d640a6d8b";
     private FirebaseAuth auth;
