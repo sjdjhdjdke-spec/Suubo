@@ -11,7 +11,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.functions.FirebaseFunctions;
 import java.util.*;
 
-public class AdminActivity extends Activity {
+public class AdminActivity extends Activity {\n    interface ResultCallback { void accept(Map result); }
     private final String API_KEY="AIzaSyDB0kI2qW1-U75Btc-hyrXpBfrmx1mnXoc";
     private final String APP_ID="1:491450763858:web:f4dd8d6e8bfa8d640a6d8b";
     private FirebaseAuth auth;
@@ -55,7 +55,7 @@ public class AdminActivity extends Activity {
             showDashboard();
         });
     }
-    private void call(String name,Map<String,Object> data,java.util.function.Consumer<Map> success){
+    private void call(String name,Map<String,Object> data,ResultCallback success){
         busy(true);functions.getHttpsCallable(name).call(data).addOnCompleteListener(t->{busy(false);if(!t.isSuccessful()){message.setText(name+": "+t.getException().getMessage());return;}Object d=t.getResult().getData();success.accept(d instanceof Map?(Map)d:new HashMap());});
     }
     private void showDashboard(){
