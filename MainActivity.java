@@ -17,6 +17,7 @@ import java.util.*;
 public class MainActivity extends Activity {
     EditText keyInput;
     TextView status;
+    ProgressBar loading;
     Button verifyButton, overlayButton, gameButton;
     @Override public void onCreate(Bundle b) {
         super.onCreate(b);
@@ -34,6 +35,7 @@ public class MainActivity extends Activity {
         TextView sub = new TextView(this); sub.setText("Real Carrom Pool • Floating guidance panel"); sub.setTextColor(0xffbbbbbb); sub.setTextSize(14); page.addView(sub);
         keyInput = new EditText(this); keyInput.setSingleLine(true); keyInput.setHint("Enter your license key"); keyInput.setHintTextColor(0xff888888); keyInput.setTextColor(Color.WHITE); keyInput.setBackgroundTintList(android.content.res.ColorStateList.valueOf(0xffff3030)); page.addView(keyInput);
         verifyButton = makeButton("VERIFY LICENSE"); page.addView(verifyButton);
+        loading = new ProgressBar(this); loading.setIndeterminate(true); loading.setVisibility(View.GONE); page.addView(loading);
         status = new TextView(this); status.setText("Enter your key to continue."); status.setTextColor(0xffdddddd); status.setPadding(0,16,0,16); page.addView(status);
         overlayButton = makeButton("START FLOATING PANEL"); overlayButton.setEnabled(false); page.addView(overlayButton);
         gameButton = makeButton("OPEN REAL CARROM POOL"); gameButton.setEnabled(false); page.addView(gameButton);
@@ -47,19 +49,29 @@ public class MainActivity extends Activity {
     void verifyKey() {
         String key=keyInput.getText().toString().trim();
         if(key.isEmpty()){ status.setText("Please enter a license key."); return; }
-        status.setText("Checking license...");
+        status.setText("Checking license securely…");
+        verifyButton.setEnabled(false); loading.setVisibility(View.VISIBLE); overlayButton.setEnabled(false); gameButton.setEnabled(false);
         FirebaseAuth.getInstance().signInAnonymously().addOnSuccessListener(auth -> {
             Map<String,Object> data=new HashMap<>(); data.put("key",key);
             FirebaseFunctions.getInstance("asia-south1").getHttpsCallable("verifyLicense").call(data)
                 .addOnSuccessListener(result -> {
                     Map<?,?> out=(Map<?,?>)result.getData();
+                    loading.setVisibility(View.GONE); verifyButton.setEnabled(true);
                     if(Boolean.TRUE.equals(out.get("valid"))) {
                         getSharedPreferences("carrom",MODE_PRIVATE).edit().putString("license",key).putBoolean("valid",true).apply();
                         status.setText("License active. You can start the panel.");
                         overlayButton.setEnabled(true); gameButton.setEnabled(true);
-                    } else status.setText("License invalid or expired.");
-                }).addOnFailureListener(e -> status.setText("Verification failed: "+e.getLocalizedMessage()));
-        }).addOnFailureListener(e -> status.setText("Network/Auth error: "+e.getLocalizedMessage()));
+                    } else {
+                        String reason=String.valueOf(out.get("reason"));
+                        String message="License rejected.";
+                        if("not-found".equals(reason)) message="This license key was not found.";
+                        else if("disabled".equals(reason)) message="This license key has been disabled by admin.";
+                        else if("expired".equals(reason)) message="This license key has expired.";
+                        else if("device-limit".equals(reason)) message="This key is already used on another device.";
+                        status.setText(message);
+                    }
+                }).addOnFailureListener(e -> { loading.setVisibility(View.GONE); verifyButton.setEnabled(true); status.setText("Verification failed: "+e.getLocalizedMessage()); });
+        }).addOnFailureListener(e -> { loading.setVisibility(View.GONE); verifyButton.setEnabled(true); status.setText("Network/Auth error: "+e.getLocalizedMessage()); });
     }
     void startOverlay() {
         if(!Settings.canDrawOverlays(this)) {
