@@ -89,3 +89,31 @@ exports.setLicenseStatus = onCall({region}, async (req) => {
   await db.ref("yah").update(updates);
   return {ok:true};
 });
+
+exports.resetLicenseDevices = onCall({region}, async (req) => {
+  requireAdmin(req);
+  const key = String(req.data.key || "").trim().toUpperCase();
+  if (!key) throw new HttpsError("invalid-argument", "License key required.");
+  const ref = db.ref("yah/keys/" + key);
+  const snap = await ref.once("value");
+  if (!snap.exists()) throw new HttpsError("not-found", "License not found.");
+  const updates = {};
+  for (const node of ["keys", "licenses", "generatedKeys"]) {
+    updates[node + "/" + key + "/deviceUids"] = [];
+    updates[node + "/" + key + "/deviceCount"] = 0;
+  }
+  await db.ref("yah").update(updates);
+  return {ok:true};
+});
+
+exports.deleteLicense = onCall({region}, async (req) => {
+  requireAdmin(req);
+  const key = String(req.data.key || "").trim().toUpperCase();
+  if (!key) throw new HttpsError("invalid-argument", "License key required.");
+  const updates = {};
+  for (const node of ["keys", "licenses", "generatedKeys"]) {
+    updates[node + "/" + key] = null;
+  }
+  await db.ref("yah").update(updates);
+  return {ok:true};
+});
